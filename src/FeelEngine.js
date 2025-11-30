@@ -1,18 +1,27 @@
-import {
-  unaryTest as evalUnaryTest,
-  evaluate as evalExpression,
-  parseExpression,
-  parseUnaryTests
-} from 'feelin';
-
+import { JSFeelEngine } from '../vendor/main.js';
 const parsers = {
-  expression: parseExpression,
-  unaryTests: parseUnaryTests
+  // expression: undefin,
+  // unaryTests: parseUnaryTests
 };
 
+const engine = new JSFeelEngine()
 const interpreters = {
-  expression: evalExpression,
-  unaryTests: evalUnaryTest
+  expression: (expr, ctx) => {
+    const result = engine.evaluate(expr, ctx)
+    if (result.isSuccess) {
+      return result.result
+    } else {
+      throw result.failure
+    }
+  },
+  unaryTests: (expr, ctx) => {
+    const result = engine.evaluateUnaryTests(expr, ctx)
+    if (result.isSuccess) {
+      return result.result
+    } else {
+      throw result.failure
+    }
+  }
 };
 
 export { SyntaxError } from 'feelin';
